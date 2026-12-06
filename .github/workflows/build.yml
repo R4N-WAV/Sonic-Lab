@@ -2,10 +2,15 @@ name: Build Atelier (Windows x64 VST3 + installer)
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "**" ]
+    tags: [ "v*" ]
   pull_request:
   workflow_dispatch:
-
+    inputs:
+      release:
+        description: "Version to publish as a release (e.g. 1.0.1); leave empty to only build"
+        required: false
+        default: ""
 jobs:
   windows:
     runs-on: windows-2022
@@ -124,6 +129,22 @@ jobs:
           name: Atelier_VST3_portable_${{ steps.ver.outputs.version }}
           path: Atelier_*_portable.zip
 
+      - name: Files for the publish job
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item (Get-ChildItem installer\output\*.exe | Select-Object -First 1).FullName release\Atelier-Setup-Windows.exe
+          Copy-Item Atelier_${{ steps.ver.outputs.version }}_VST3_portable.zip release\Atelier-VST3-Windows.zip
+          Get-ChildItem release | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Hand the release files to the publish job
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: release/*
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Upload validation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -140,3 +161,42 @@ jobs:
           "- Core DSP, block and plugin tests: passed (build would have stopped otherwise)" >> $env:GITHUB_STEP_SUMMARY
           "- pluginval strictness 5: ${{ steps.pluginval.outcome }}" >> $env:GITHUB_STEP_SUMMARY
           "- Download the installer from the Artifacts section below." >> $env:GITHUB_STEP_SUMMARY
+
+  # Publishes an immutable GitHub release vX.Y.Z from any branch, when asked to by one of:
+  #   a pushed tag (git tag v1.0.1 && git push origin v1.0.1), Run workflow with release = 1.0.1,
+  #   or .github/r4n/release.json {"version": "1.0.1"} committed on the branch (published once).
+  # The version must equal project(Atelier VERSION ...). Ordinary branch pushes still build and test, but publish nothing.
+  # The release carries r4n-manifest.json, which the R4N Launcher uses to install, verify and repair this build.
+  publish:
+    needs: [windows]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+          path: build-out
+
+      - name: Publish (draft, verify the uploads, then publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.release }}
+          PRODUCT_ID: r4n.atelier
+          DISPLAY_NAME: Atelier
+          DESCRIPTION: "Sound design workbench: build a sound from blocks on a node graph, measure it, and export it as a documented Blueprint."
+          CATEGORY: Effect
+          FAMILY: inno
+          UNINSTALL_KEY: "{6E2C1B8A-4F7D-4C1E-9A3B-52A7F0D1A4E1}_is1"
+          BUNDLE_NAME: Atelier.vst3
+          SETUP: build-out/Atelier-Setup-Windows.exe
+          ZIP: build-out/Atelier-VST3-Windows.zip
+          VERSION_FILE: CMakeLists.txt
+          VERSION_REGEX: 'project\(Atelier VERSION ([0-9][0-9A-Za-z.-]*)'
+        run: bash .github/r4n/publish.sh
