@@ -1,0 +1,44 @@
+Generator + analyser calibration
+  [ OK ] harmonic analysis valid for pure sine
+  [ OK ] sine level reads -6.00 dBFS (got -6.000)
+  [ OK ] pure sine THD below -120 dB (got -125.6 dB)
+  [ OK ] bin-centred 0 dBFS sine peaks at 0 dB (got -0.0000)
+  [ OK ] band-limited square H3 = -9.54 dBc (got -9.57)
+  [ OK ] square has no even harmonics (H2 -121.4 dBc)
+  [ OK ] pink noise RMS ~0 dBFS at 0 dB setting (got 0.00)
+EQ: measured response == displayed response
+  [ OK ] 50 Hz: measured -8.765 dB vs predicted -8.765 dB
+  [ OK ] 120 Hz: measured -0.689 dB vs predicted -0.689 dB
+  [ OK ] 1000 Hz: measured 5.999 dB vs predicted 5.999 dB
+  [ OK ] 3000 Hz: measured 0.702 dB vs predicted 0.702 dB
+  [ OK ] 12000 Hz: measured -3.562 dB vs predicted -3.562 dB
+  [ OK ] bell gives +6 dB at centre
+Tube stage
+  [ OK ] unity small-signal gain (-60 dBFS in -> -60.00 out)
+  [ OK ] triode @ +18 dB drive: strong H2 (-14.8 dBc)
+  [ OK ] triode: H2 (-14.8) > H3 (-17.1)
+  [ OK ] pentode, bias 0: odd dominant (H3 -13.9 vs H2 -127.5 dBc)
+  [ OK ] pentode: bias raises H2 (-127.5 -> -18.0 dBc)
+  [ OK ] THD rises with drive: -43.5 -32.2 -22.5 -15.9 -12.5 dB
+  [ OK ] 8x oversampling cuts aliasing (1x -43.7 dBFS -> 8x -90.6 dBFS)
+  [ OK ] latency: reported 64, measured 64 samples
+  [ OK ] static curve compresses positive input (f(0.25) = 0.0991)
+Chain
+  [ OK ] initial order 0,1
+  [ OK ] moveSlot reorders to 1,0
+  [ OK ] invalid order rejected
+  [ OK ] chain latency = tube 4x latency (64)
+  [ OK ] disabled module contributes no latency
+Transfer analyser (black-box device measurement)
+  [ OK ] transfer result valid
+  [ OK ] delay estimate 37 samples (true 37)
+  [ OK ] 200 Hz: estimated 0.51 dB vs true 0.50 dB
+  [ OK ] 1000 Hz: estimated 6.02 dB vs true 6.00 dB
+  [ OK ] 6000 Hz: estimated -0.55 dB vs true -0.53 dB
+  [ OK ] pink noise counts as broadband excitation (100 % of bins usable)
+  [ OK ] linear device: mean coherence 0.999 > 0.97
+  [ OK ] single sine flagged as narrowband (1.2 % of bins usable)
+  [ OK ] nonlinear device: coherence drops to 0.430
+  [ OK ] tube latency found by cross-correlation: 64 samples
+
+37 checks, 0 failed

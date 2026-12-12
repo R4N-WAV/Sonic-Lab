@@ -1,0 +1,8 @@
+ok    serial Gain +6 dB equals x*10^(6/20) (max abs error)                     2.73244e-08
+ok    serial Gain +6 -> Gain -6 is identity (max abs error)                    2.98023e-08
+ok    parallel unity paths sum to 2x input (max abs error)                     0
+ok    parallel saturation path reports latency (samples)                       64
+ok    both paths arrive aligned: single peak of 2.0 at 1000+latency (peak index) 1064
+ok    latency after disabling the saturation block (samples; info)             0
+ok    processing order is respected: peak level differs between orders (dB)    10.803
+ALL REFERENCE CHECKS PASSED (0 failed)

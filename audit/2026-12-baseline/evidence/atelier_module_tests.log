@@ -1,0 +1,78 @@
+Graph (bridge)
+  [ OK ] default bridge Input -> Output is bit-exact
+  [ OK ] connect Input -> Tube -> Output (parallel to dry)
+  [ OK ] self-connection rejected
+  [ OK ] parallel paths aligned: single peak at 564 (expected 564 = 500 + 64)
+  [ OK ] aligned sum = dry + tube peak = 0.0178 (both add in phase)
+  [ OK ] nothing leaks through un-delayed
+  [ OK ] bridge reports latency 64
+  [ OK ] Mix 0: block passes its delayed dry input exactly (0.020000)
+  [ OK ] connect Tube -> EQ
+  [ OK ] cycle EQ -> Tube rejected
+  [ OK ] cycle detection
+  [ OK ] EQ without path to Output is not processed
+  [ OK ] topological order Tube, EQ
+  [ OK ] 300 structure edits while processing: no crash, output finite
+Saturation (harmonic recipes)
+  [ OK ] designed H2 -20 dBc -> measured -20.04 dBc
+  [ OK ] designed H3 -30 dBc -> measured -30.08 dBc
+  [ OK ] undesigned H4 stays low (-91.9 dBc)
+  [ OK ] recipe 'Square': odd only (H2 -127.2, H3 -10.0 dBc)
+  [ OK ] Silky is even-dominant, Square odd-dominant (H2-H3: 14.1 vs -116.3 dB)
+  [ OK ] auto gain: small signals at unity (-60 in -> -60.00 out)
+  [ OK ] clean and saturated paths stay aligned (peak delay 64 = latency 64)
+Compressor (5 topologies)
+  [ OK ] VCA steady state: -6 dBFS in -> -19.21 dBFS out (static curve -19.50, ideal -19.5)
+  [ OK ] FET steady state: -6 dBFS in -> -19.32 dBFS out (static curve -19.50, ideal -19.5)
+  [ OK ] Opto: compresses a loud tone (-3 dBFS -> -13.5 dBFS)
+  [ OK ] FET: compresses a loud tone (-3 dBFS -> -13.8 dBFS)
+  [ OK ] VCA: compresses a loud tone (-3 dBFS -> -13.5 dBFS)
+  [ OK ] Vari-Mu: compresses a loud tone (-3 dBFS -> -12.0 dBFS)
+  [ OK ] Diode: compresses a loud tone (-3 dBFS -> -13.5 dBFS)
+  [ OK ] Opto: release is programme-dependent (GR 300 ms after burst: short -5.0 dB, long -11.2 dB)
+  [ OK ] Vari-Mu: ratio rises with level (slope 0.48 near threshold, 0.14 far above)
+Parametric EQ
+  [ OK ] 50 Hz: measured -24.08 dB = displayed -24.08 dB
+  [ OK ] 1000 Hz: measured 6.00 dB = displayed 6.00 dB
+  [ OK ] 5000 Hz: measured 0.25 dB = displayed 0.25 dB
+  [ OK ] 24 dB/oct low cut: -24.1 dB one octave below
+  [ OK ] Side band leaves a mono signal untouched (0.000 dB)
+  [ OK ] Mid band cuts a mono signal fully (-12.00 dB)
+  [ OK ] dynamic band: loud -12.0 dB, quiet 0.00 dB
+  [ OK ] Natural mode: 12 kHz measured 6.00 = displayed 6.00 dB
+  [ OK ] Natural mode latency 64
+  [ OK ] Linear phase: impulse centre at reported latency (2304 vs 2304)
+  [ OK ] Linear phase: impulse response symmetric (max asymmetry 8.88e-16)
+  [ OK ] Linear phase: +6 dB bell measured 6.00 dB
+Character + effects
+  [ OK ] Tape: distortion rises with input level (last THD -18.0 dB)
+  [ OK ] Tape: reported latency 304 matches impulse (305)
+  [ OK ] Transformer: bass saturates first (THD 40 Hz 4.3 dB vs 1 kHz -30.5 dB)
+  [ OK ] Console: crosstalk into the silent channel at 5 kHz = -40.6 dB
+  [ OK ] Delay: echo at 18000 samples (375 ms = 18000)
+  [ OK ] Delay: second echo lower (0.500 -> 0.166)
+  [ OK ] Reverb: measured RT60 0.88 s for Decay 1.0 s
+  [ OK ] Chorus / Flanger / Phaser: audible, finite processing
+  [ OK ] Pitch: +12 st -> 2001 Hz, -12 st -> 501 Hz (expected 2000 / 500)
+  [ OK ] Pitch: +7 st -> 1497 Hz (expected 1498), 0 st -> 999 Hz
+  [ OK ] Pitch at 0 st keeps the level (0.00 dB)
+  [ OK ] Transient: +100 % attack raises crest factor (10.7 -> 19.1 dB)
+  [ OK ] Stereo: bass mono removes 50 Hz side content (-48.2 dB)
+  [ OK ] Exciter: adds an even harmonic above the band (H2 -24.2 dBc)
+  [ OK ] Filter: 24 dB/oct low-pass at 1 kHz -> -49.4 dB at 4 kHz
+
+v0.4: smooth saturation, pitch latency, sidechain key, figures, EQ match
+  [ OK ] Saturation: switching H3 from off to 0 dBc mid-note glides (largest step 1.77 x the normal one; an unsmoothed switch measures about 20 x)
+  [ OK ] Pitch reports its latency (1204 smp, peak at +1204): parallel paths line up
+  [ OK ] Pitch (0 st) in parallel with dry: 5 kHz sums to +6.02 dB (no comb)
+  [ OK ] Key = Sidechain: a loud key ducks a quiet signal (-20.7 dB)
+  [ OK ] Key = Sidechain: a silent key leaves it alone (0.00 dB)
+  [ OK ] Key = Internal ignores the sidechain (0.00 dB)
+  [ OK ] every block type renders its figures
+  [ OK ] compressor figure: 0 dBFS in -> -13.50 dB out (thr -18, 4:1 = -13.5)
+  [ OK ] compressor figure: the level step shows -12.7 dB of reduction
+  [ OK ] filter figure: low-pass at 1 kHz is 18.9 dB down at 4 kHz
+  [ OK ] EQ match: first band 1000 Hz, +4.3 dB (target 1 kHz, about +6 minus the level offset)
+  [ OK ] EQ match: largest remaining difference 0.26 dB
+
+69 checks, 0 failed

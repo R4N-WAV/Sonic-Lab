@@ -1,0 +1,87 @@
+Processor setup
+  [ OK ] stereo main + stereo sidechain layout accepted
+  [ OK ] 5.1 rejected
+  [ OK ] empty bridge: zero latency
+  [ OK ] empty bridge passes audio unchanged
+Bridge editing
+  [ OK ] 3 blocks in the signal path
+  [ OK ] latency reported to host = saturation oversampling (64)
+  [ OK ] processed output present
+A/B
+  [ OK ] B = dry, delayed by the bridge latency (peak at 74)
+  [ OK ] gain-matched B within 1 dB of A (A -22.2 dB, B -22.2 dB)
+Sidechain detection
+  [ OK ] sidechain signal -> ACTIVE
+  [ OK ] sidechain channels cleared after processing
+Host block larger than prepared size
+  [ OK ] 4096-sample block processed in chunks
+Undo / state
+  [ OK ] undo available
+  [ OK ] undo restores previous drive
+  [ OK ] redo re-applies it
+  [ OK ] bridge structure restored (3 blocks, 5 wires)
+  [ OK ] block parameter restored
+  [ OK ] block mix restored
+Analysis worker
+  [ OK ] worker produced harmonics + loudness
+  [ OK ] generator fundamental used (MEASURED)
+  [ OK ] true peak plausible (-11.4 dBTP)
+    (L/R max difference 0.000000, L rms 0.2078)
+  [ OK ] correlation of identical L/R ~1 (1.000)
+  [ OK ] spectrum refreshes smoothly (64 frames/s)
+  [ OK ] display FFT is short for low latency (4096)
+Blueprint export
+  [ OK ] package written to /tmp/atelier_bp_test/Atelier_Export/Test_vocal
+  [ OK ] file README.md
+  [ OK ] file blueprint.json
+  [ OK ] file schema.json
+  [ OK ] file blueprint.pdf
+  [ OK ] file audio/input_reference.wav
+  [ OK ] file audio/processed_reference.wav
+  [ OK ] file audio/comparison.wav
+  [ OK ] file graphs/frequency_response.png
+  [ OK ] file graphs/signal_chain.png
+  [ OK ] file measurements/measurement_data.csv
+  [ OK ] file implementation/dsp_requirements.md
+  [ OK ] file implementation/validation_tests.md
+  [ OK ] JSON lists the 3 blocks
+  [ OK ] JSON parameter value + unit match the bridge exactly (drive 30 dB)
+  [ OK ] JSON latency = bridge latency
+  [ OK ] PDF structure valid (779 kB)
+  [ OK ] reference WAVs present with equal length
+  [ OK ] every block in the path has a processing-order stage number
+  [ OK ] noise floor is null (not a fake number) when below the measurement floor
+  [ OK ] second export becomes revision 2 (Test_vocal_rev02)
+  [ OK ] 36 factory templates build, connect and play clean audio
+  [ OK ] personal template saves, lists, loads identically and deletes
+  [ OK ] typing '2k' / '2.5 kHz' gives 2000 / 2500 Hz
+  [ OK ] typing '-3,5 dB', '4:1', '0.5 s' parses; nonsense keeps the old value
+  [ OK ] VCA attack 10 ms measured as 9.6 ms (63 %)
+  [ OK ] VCA release 100 ms measured as 135.5 ms (63 %)
+  [ OK ] fast attack is no longer rounded to a 5 ms grid (0.73 ms)
+  [ OK ] Opto two-stage release visible: 63 % 282.5 ms, 90 % 1344.48 ms
+  [ OK ] Auto release is hidden for Opto only
+
+v0.4
+  [ OK ] sidechain input is enabled by default (FL Studio offers it without extra steps)
+  [ OK ] sidechain signal detected
+  [ OK ] a loud sidechain ducks the track through Key = Sidechain (-23.2 dB)
+  [ OK ] factory block presets: 84
+  [ OK ] every factory preset only names real parameters
+  [ OK ] every factory preset plays clean, audible audio
+  [ OK ] personal block preset: save, load (incl. Mix) 
+  [ OK ] personal block preset: delete
+  [ OK ] plain-language help for all 449 block controls
+  [ OK ] selecting a block puts it in the centre view
+  [ OK ] nothing selected: the spectrum is back
+  [ OK ] the EQ opens in the centre view
+  [ OK ] EQ: bands added
+  [ OK ] EQ: select all + delete removes every band
+  [ OK ] EQ match adds bands, and applying again replaces them (6 bands)
+  [ OK ] EQ: dynamic controls are greyed out while Dynamic is off
+  [ OK ] EQ: and active once it is on
+  [ OK ] one wheel notch moves a control by 0.80 % of its travel (was ~3.5 %)
+  [ OK ] double-click resets a control to its default
+  [ OK ] TIDY: the main line stays in line, the parallel block gets its own lane
+
+74 checks, 0 failed
